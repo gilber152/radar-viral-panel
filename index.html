@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar Viral 9:16 — Panel de Producción</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #131722;
+      --card-2: #1a2030;
+      --border: #262f45;
+      --text: #f3f5f9;
+      --muted: #9aa4b8;
+      --gold: #f5b942;
+      --gold-dim: rgba(245, 185, 66, 0.14);
+      --green: #22c55e;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      letter-spacing: 0.3px;
+      color: var(--gold);
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    button:hover { border-color: var(--gold); color: var(--gold); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #0b0d12;
+      border-color: var(--gold);
+    }
+    .btn-primary:hover {
+      background: #ffcb63;
+      color: #0b0d12;
+    }
+
+    .btn-copy {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      background: #101520;
+    }
+    .btn-copy.copied {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn.active {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    #status-bar {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    #status-bar.ok { border-color: var(--green); color: var(--green); }
+    #status-bar.err { border-color: var(--red); color: var(--red); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .date-tag {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .source-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+
+    .source-box a {
+      color: #7cb3ff;
+      text-decoration: none;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .source-box a:hover { text-decoration: underline; }
+
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .metrics strong { color: var(--text); }
+
+    .hook-box {
+      border-left: 3px solid var(--gold);
+      padding-left: 12px;
+    }
+    .hook-screen {
+      display: inline-block;
+      background: #000;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+    .hook-text {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .why-viral {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .section {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .voiceover-text {
+      font-size: 0.88rem;
+      background: #0e121b;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      white-space: pre-wrap;
+    }
+
+    .blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .block-item {
+      background: #0e121b;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.83rem;
+    }
+
+    .block-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+
+    .block-time {
+      font-family: monospace;
+      font-size: 0.76rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .block-screen {
+      font-size: 0.73rem;
+      font-weight: 800;
+      background: #222a3d;
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: #fff;
+    }
+
+    .prompt-item {
+      background: #0e121b;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .formula {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-dim);
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .meta-box {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .meta-box strong { color: var(--text); }
+    .hashtags {
+      color: #7cb3ff;
+      margin-top: 4px;
+      word-break: break-word;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>RADAR VIRAL 9:16</h1>
+        <p id="subtitle">Cargando guiones diarios desde Cloudflare D1...</p>
+      </div>
+      <div class="controls">
+        <button id="btn-refresh">Recargar</button>
+        <button id="btn-run" class="btn-primary">Ejecutar Radar Ahora</button>
+      </div>
+    </header>
+
+    <div id="status-bar"></div>
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-niche="ALL">Todos</button>
+      <button class="filter-btn" data-niche="Producción Musical">Producción Musical</button>
+      <button class="filter-btn" data-niche="Audiovisual y Diseño">Audiovisual y Diseño</button>
+      <button class="filter-btn" data-niche="Inteligencia Artificial">Inteligencia Artificial</button>
+    </div>
+
+    <main id="cards" class="grid"></main>
+  </div>
+
+  <script>
+    const API_BASE = "https://radar-viral-worker.mistergilproduction.workers.dev";
+    let allItems = [];
+    let activeNiche = "ALL";
+
+    const cardsEl = document.getElementById("cards");
+    const subtitleEl = document.getElementById("subtitle");
+    const statusEl = document.getElementById("status-bar");
+    const btnRefresh = document.getElementById("btn-refresh");
+    const btnRun = document.getElementById("btn-run");
+
+    function esc(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showStatus(msg, type = "ok") {
+      statusEl.textContent = msg;
+      statusEl.className = type;
+      statusEl.style.display = "block";
+    }
+
+    function hideStatus() {
+      statusEl.style.display = "none";
+    }
+
+    async function copyText(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const prev = btn.textContent;
+        btn.textContent = "Copiado ✓";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove("copied");
+        }, 1500);
+      } catch {
+        alert("No se pudo copiar automáticamente. Selecciona el texto manualmente.");
+      }
+    }
+
+    function formatNumber(n) {
+      return Number(n || 0).toLocaleString("es-VE");
+    }
+
+    function renderCards() {
+      const list = activeNiche === "ALL"
+        ? allItems
+        : allItems.filter((item) => item.niche === activeNiche);
+
+      if (!list.length) {
+        cardsEl.innerHTML = `<div class="empty">No hay guiones para este filtro todavía.</div>`;
+        return;
+      }
+
+      cardsEl.innerHTML = "";
+
+      list.forEach((item) => {
+        const s = item.script || {};
+        const blocks = Array.isArray(s.script_blocks) ? s.script_blocks : [];
+        const prompts = Array.isArray(s.visual_prompts) ? s.visual_prompts : [];
+        const meta = s.metadata || {};
+        const tags = Array.isArray(meta.hashtags) ? meta.hashtags.join(" ") : "";
+
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const blocksText = blocks
+          .map((b) => `[${b.time}] (PANTALLA: ${b.on_screen_text})\n${b.voiceover}`)
+          .join("\n\n");
+
+        const fullMetaText = `${meta.title || ""}\n\n${meta.description || ""}\n\n${tags}`.trim();
+
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="badge">${esc(item.niche)}</span>
+            <span class="date-tag">${esc(item.run_date)}</span>
+          </div>
+
+          <div class="source-box">
+            <a href="${esc(item.video_url)}" target="_blank" rel="noopener">
+              ▶ ${esc(item.video_title)}
+            </a>
+            <div class="metrics">
+              <span>Canal: <strong>${esc(item.channel_title)}</strong></span>
+              <span>Vistas: <strong>${formatNumber(item.views)}</strong></span>
+              <span>Velocidad: <strong>${formatNumber(item.vph)}/h</strong></span>
+              <span>Anomalía: <strong>${esc(item.anomaly_score)}x</strong></span>
+            </div>
+          </div>
+
+          <div class="hook-box">
+            <div class="hook-screen">${esc(s.hook_screen_text || "GANCHO")}</div>
+            <div class="hook-text">${esc(s.hook || "")}</div>
+            <div class="why-viral">${esc(s.why_viral || "")}</div>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <span class="section-title">Locución limpia (voz / teleprompter)</span>
+              <button class="btn-copy" data-action="copy-voice">Copiar locución</button>
+            </div>
+            <div class="voiceover-text">${esc(s.voiceover_script || "")}</div>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <span class="section-title">Escaleta 9:16 (tiempo + texto en pantalla)</span>
+              <button class="btn-copy" data-action="copy-blocks">Copiar escaleta</button>
+            </div>
+            <div class="blocks">
+              ${blocks.map((b) => `
+                <div class="block-item">
+                  <div class="block-meta">
+                    <span class="block-time">${esc(b.time)}</span>
+                    <span class="block-screen">${esc(b.on_screen_text)}</span>
+                  </div>
+                  <div>${esc(b.voiceover)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <span class="section-title">Prompts Visuales 9:16 (EN)</span>
+              <button class="btn-copy" data-action="copy-all-prompts">Copiar los 3</button>
+            </div>
+            ${prompts.map((p, idx) => `
+              <div class="prompt-item">
+                <span><strong>E${idx + 1}:</strong> ${esc(p)}</span>
+                <button class="btn-copy" data-prompt-idx="${idx}">Copiar</button>
+              </div>
+            `).join("")}
+          </div>
+
+          ${s.formula_text ? `<div class="formula">${esc(s.formula_text)}</div>` : ""}
+
+          <div class="section">
+            <div class="section-head">
+              <span class="section-title">Publicación (Título + Copy + Hashtags)</span>
+              <button class="btn-copy" data-action="copy-meta">Copiar copy</button>
+            </div>
+            <div class="meta-box">
+              <div><strong>${esc(meta.title || "")}</strong></div>
+              <div>${esc(meta.description || "")}</div>
+              <div class="hashtags">${esc(tags)}</div>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('[data-action="copy-voice"]')
+          .addEventListener("click", (e) => copyText(s.voiceover_script || "", e.target));
+
+        card.querySelector('[data-action="copy-blocks"]')
+          .addEventListener("click", (e) => copyText(blocksText, e.target));
+
+        card.querySelector('[data-action="copy-all-prompts"]')
+          .addEventListener("click", (e) => copyText(prompts.join("\n\n"), e.target));
+
+        card.querySelector('[data-action="copy-meta"]')
+          .addEventListener("click", (e) => copyText(fullMetaText, e.target));
+
+        card.querySelectorAll("[data-prompt-idx]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const idx = Number(e.target.dataset.promptIdx);
+            copyText(prompts[idx] || "", e.target);
+          });
+        });
+
+        cardsEl.appendChild(card);
+      });
+    }
+
+    async function loadRadar() {
+      btnRefresh.disabled = true;
+      try {
+        const res = await fetch(`${API_BASE}/api/radar?limit=12`);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Error al consultar el radar");
+
+        allItems = data.items || [];
+        subtitleEl.textContent = `Última fecha: ${data.date} · ${data.count} guiones cargados`;
+        renderCards();
+      } catch (err) {
+        showStatus(`Error cargando datos: ${err.message}`, "err");
+      } finally {
+        btnRefresh.disabled = false;
+      }
+    }
+
+    async function triggerRun() {
+      let secret = localStorage.getItem("radar_admin_secret") || "";
+      if (!secret) {
+        secret = prompt("Ingresa tu ADMIN_SECRET para ejecutar el radar:");
+        if (!secret) return;
+        localStorage.setItem("radar_admin_secret", secret.trim());
+      }
+
+      btnRun.disabled = true;
+      btnRun.textContent = "Escaneando YouTube + Gemini...";
+      showStatus("Ejecutando radar en paralelo (15 a 30 segundos)...", "ok");
+
+      try {
+        const res = await fetch(`${API_BASE}/api/run`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${secret.trim()}` },
+        });
+        const data = await res.json();
+
+        if (res.status === 401) {
+          localStorage.removeItem("radar_admin_secret");
+          throw new Error("ADMIN_SECRET incorrecto. Intenta de nuevo.");
+        }
+        if (!data.ok) throw new Error(data.error || "Falló la ejecución");
+
+        const generated = data.summary?.scripts_generated?.length || 0;
+        showStatus(`Radar completado: ${generated} guiones nuevos guardados.`, "ok");
+        await loadRadar();
+      } catch (err) {
+        showStatus(`Error al ejecutar radar: ${err.message}`, "err");
+      } finally {
+        btnRun.disabled = false;
+        btnRun.textContent = "Ejecutar Radar Ahora";
+      }
+    }
+
+    document.getElementById("filters").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("filter-btn")) return;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      e.target.classList.add("active");
+      activeNiche = e.target.dataset.niche;
+      renderCards();
+    });
+
+    btnRefresh.addEventListener("click", () => {
+      hideStatus();
+      loadRadar();
+    });
+
+    btnRun.addEventListener("click", triggerRun);
+
+    loadRadar();
+  </script>
+</body>
+</html>
