@@ -71,15 +71,25 @@
     }
     .btn-primary:hover { background: #ffcb63; color: #0b0d12; }
 
-    .btn-render {
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .btn-vids {
       background: #1d2b44;
       border-color: #3b82f6;
       color: #93c5fd;
-      width: 100%;
       padding: 10px 14px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
-    .btn-render:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .btn-vids:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
+
+    .btn-local {
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
 
     .btn-copy { padding: 5px 10px; font-size: 0.78rem; background: #101520; }
     .btn-copy.copied { border-color: var(--green); color: var(--green); }
@@ -227,7 +237,7 @@
       border-radius: var(--radius);
     }
 
-    /* MODAL ESTUDIO 9:16 */
+    /* MODAL ESTUDIO LOCAL 9:16 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -288,11 +298,7 @@
       display: block;
     }
 
-    .studio-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .studio-controls { display: flex; flex-direction: column; gap: 14px; }
 
     .field {
       background: #0e121b;
@@ -301,20 +307,8 @@
       padding: 12px;
     }
 
-    .field label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .field small {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .field label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+    .field small { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
 
     .field input[type="file"],
     .field input[type="number"] {
@@ -336,23 +330,9 @@
       border: 1px solid var(--border);
     }
 
-    .progress-bar-fill {
-      width: 0%;
-      height: 100%;
-      background: var(--gold);
-      transition: width 0.1s linear;
-    }
-
-    #render-status {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .studio-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .progress-bar-fill { width: 0%; height: 100%; background: var(--gold); transition: width 0.1s linear; }
+    #render-status { font-size: 0.84rem; color: var(--muted); }
+    .studio-actions { display: flex; gap: 10px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
@@ -380,11 +360,11 @@
     <main id="cards" class="grid"></main>
   </div>
 
-  <!-- MODAL DE RENDERIZADO 9:16 -->
+  <!-- MODAL DE RENDERIZADO LOCAL 9:16 -->
   <div class="modal-backdrop" id="studio-modal">
     <div class="modal">
       <div class="modal-head">
-        <h2 id="studio-title">Estudio de Renderizado 9:16 (1080×1920)</h2>
+        <h2 id="studio-title">Estudio Local 9:16 (1080×1920)</h2>
         <button id="btn-close-studio">Cerrar ✕</button>
       </div>
 
@@ -398,13 +378,13 @@
           <div class="field">
             <label for="input-audio">1. Audio de locución (Opcional: MP3 / WAV)</label>
             <input type="file" id="input-audio" accept="audio/*" />
-            <small>Si subes audio, el video se sincroniza a su duración exacta. Si lo dejas vacío, exporta el video visual listo para CapCut.</small>
+            <small>Sincroniza el video a la duración exacta de tu audio.</small>
           </div>
 
           <div class="field">
             <label for="input-images">2. Imágenes de fondo 9:16 (Opcional: hasta 3)</label>
             <input type="file" id="input-images" accept="image/*" multiple />
-            <small>Puedes subir las 3 imágenes de tus prompts para aplicar zoom suave. Sin imágenes, usa fondo oscuro de estudio.</small>
+            <small>Aplica zoom suave a tus 3 escenas o usa fondo oscuro de estudio.</small>
           </div>
 
           <div class="field">
@@ -418,7 +398,7 @@
           <div id="render-status">Listo para renderizar. Mantén esta pestaña abierta durante el proceso.</div>
 
           <div class="studio-actions">
-            <button id="btn-start-render" class="btn-primary">🎬 Generar y Descargar Video</button>
+            <button id="btn-start-render" class="btn-primary">🎬 Exportar Video Local</button>
             <button id="btn-stop-render" disabled>Detener</button>
           </div>
         </div>
@@ -428,6 +408,8 @@
 
   <script>
     const API_BASE = "https://radar-viral-worker.mistergilproduction.workers.dev";
+    const GOOGLE_VIDS_URL = "https://docs.google.com/videos/d/1fqpSRRbVn6Sex8GVJzHsc8RKhtd_T8A0VGAOvf12JQU/edit?scene=id.p#scene=id.p";
+
     let allItems = [];
     let activeNiche = "ALL";
 
@@ -437,7 +419,7 @@
     const btnRefresh = document.getElementById("btn-refresh");
     const btnRun = document.getElementById("btn-run");
 
-    // Estado del Estudio 9:16
+    // Estado del Estudio Local 9:16
     const studioModal = document.getElementById("studio-modal");
     const studioTitle = document.getElementById("studio-title");
     const canvas = document.getElementById("render-canvas");
@@ -489,6 +471,41 @@
       }
     }
 
+    function buildVidsBrief(item) {
+      const s = item.script || {};
+      const blocks = Array.isArray(s.script_blocks) ? s.script_blocks : [];
+      const prompts = Array.isArray(s.visual_prompts) ? s.visual_prompts : [];
+
+      const scenesText = blocks
+        .map((b, i) => `Escena ${i + 1} (${b.time}): Texto en pantalla "${b.on_screen_text}". Locución: "${b.voiceover}"`)
+        .join("\n");
+
+      const visualsText = prompts
+        .map((p, i) => `Referencia visual ${i + 1}: ${p}`)
+        .join("\n");
+
+      return [
+        `Crea un video vertical 9:16 dinámico (35 a 45 segundos) sobre "${s.metadata?.title || item.video_title}" para el nicho de ${item.niche}.`,
+        `Estilo: ritmo rápido, tono directo de productor, alto contraste y textos grandes en zona segura.`,
+        `\nLOCUCIÓN COMPLETA:\n${s.voiceover_script || ""}`,
+        `\nESCALETA POR ESCENAS:\n${scenesText}`,
+        `\nREFERENCIAS VISUALES:\n${visualsText}`,
+        s.formula_text ? `\nCIERRE EN PANTALLA: ${s.formula_text}` : ""
+      ].filter(Boolean).join("\n");
+    }
+
+    function openInGoogleVids(item, btn) {
+      const brief = buildVidsBrief(item);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(brief).catch(() => {});
+      }
+      const prev = btn.textContent;
+      btn.textContent = "Guion copiado ✓ Pega en Vids (Ctrl+V)";
+      showStatus("Brief del video copiado al portapapeles. Pega con Ctrl+V dentro de Google Vids.", "ok");
+      setTimeout(() => { btn.textContent = prev; }, 3000);
+      window.open(GOOGLE_VIDS_URL, "_blank", "noopener");
+    }
+
     function formatNumber(n) { return Number(n || 0).toLocaleString("es-VE"); }
 
     function renderCards() {
@@ -525,7 +542,10 @@
             <span class="date-tag">${esc(item.run_date)}</span>
           </div>
 
-          <button class="btn-render" data-action="open-studio">🎬 Renderizar Video 9:16</button>
+          <div class="action-row">
+            <button class="btn-vids" data-action="open-vids">🎬 Generar en Google Vids</button>
+            <button class="btn-local" data-action="open-studio" title="Renderizar video 9:16 en el navegador">Render local</button>
+          </div>
 
           <div class="source-box">
             <a href="${esc(item.video_url)}" target="_blank" rel="noopener">
@@ -599,6 +619,9 @@
           </div>
         `;
 
+        card.querySelector('[data-action="open-vids"]')
+          .addEventListener("click", (e) => openInGoogleVids(item, e.target));
+
         card.querySelector('[data-action="open-studio"]')
           .addEventListener("click", () => openStudio(item));
 
@@ -626,7 +649,7 @@
     }
 
     // =========================================================================
-    // ESTUDIO DE RENDERIZADO 9:16 EN NAVEGADOR
+    // ESTUDIO LOCAL 9:16 EN NAVEGADOR
     // =========================================================================
     function openStudio(item) {
       currentItem = item;
@@ -635,7 +658,7 @@
       inputImages.value = "";
       progressEl.style.width = "0%";
       renderStatusEl.textContent = "Listo para renderizar. Mantén esta pestaña abierta durante el proceso.";
-      studioTitle.textContent = `Estudio 9:16 — ${item.niche}`;
+      studioTitle.textContent = `Estudio Local 9:16 — ${item.niche}`;
       studioModal.classList.add("open");
       drawFrame(0, 35);
     }
@@ -715,17 +738,14 @@
         ? s.script_blocks
         : [{ on_screen_text: s.hook_screen_text || "RADAR VIRAL", voiceover: s.hook || "" }];
 
-      // 1. Fondo (imagen con Ken Burns o degradado estudio)
       ctx.fillStyle = "#080a0f";
       ctx.fillRect(0, 0, W, H);
 
       if (loadedImages.length > 0) {
         const imgIdx = Math.min(loadedImages.length - 1, Math.floor(progress * loadedImages.length));
         const localProgress = (progress * loadedImages.length) % 1;
-        const zoom = 1 + localProgress * 0.1;
-        drawCoverImage(loadedImages[imgIdx], zoom);
+        drawCoverImage(loadedImages[imgIdx], 1 + localProgress * 0.1);
 
-        // Oscurecer para alto contraste de texto
         const grad = ctx.createLinearGradient(0, 0, 0, H);
         grad.addColorStop(0, "rgba(0,0,0,0.62)");
         grad.addColorStop(0.5, "rgba(0,0,0,0.48)");
@@ -743,7 +763,6 @@
         ctx.fillRect(0, 0, W, H);
       }
 
-      // 2. Etiqueta superior (dentro de zona segura)
       ctx.save();
       ctx.fillStyle = "rgba(245, 185, 66, 0.18)";
       ctx.strokeStyle = "#f5b942";
@@ -764,11 +783,9 @@
       ctx.fillText(badgeText, W / 2, by + 35);
       ctx.restore();
 
-      // 3. Bloque activo sincronizado
       const blockIdx = Math.min(blocks.length - 1, Math.floor(progress * blocks.length));
       const activeBlock = blocks[blockIdx];
 
-      // Título principal de impacto (on_screen_text)
       ctx.save();
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -784,7 +801,6 @@
         ctx.fillText(line, W / 2, y);
       });
 
-      // Subtítulo / resumen de locución (zona segura media-baja)
       ctx.font = "600 42px system-ui, sans-serif";
       const subLines = wrapText(ctx, activeBlock.voiceover || "", W - 180).slice(0, 4);
       const subStartY = H * 0.65;
@@ -796,7 +812,6 @@
         ctx.fillText(line, W / 2, y);
       });
 
-      // Fórmula en los últimos segundos
       if (progress > 0.78 && s.formula_text) {
         ctx.font = "800 36px system-ui, sans-serif";
         ctx.fillStyle = "#f5b942";
@@ -807,7 +822,6 @@
       }
       ctx.restore();
 
-      // 4. Barra de progreso superior
       ctx.fillStyle = "rgba(255,255,255,0.16)";
       ctx.fillRect(80, 140, W - 160, 12);
       ctx.fillStyle = "#f5b942";
@@ -838,7 +852,6 @@
         const tracks = [...canvasStream.getVideoTracks()];
         let audioSource = null;
 
-        // Si el usuario subió audio, decodificarlo y conectarlo al stream
         const audioFile = inputAudio.files?.[0];
         if (audioFile) {
           renderStatusEl.textContent = "Procesando audio...";
