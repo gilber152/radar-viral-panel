@@ -15,7 +15,9 @@
       --gold: #f5b942;
       --gold-dim: rgba(245, 185, 66, 0.14);
       --green: #22c55e;
+      --green-dim: rgba(34, 197, 94, 0.14);
       --red: #ef4444;
+      --blue: #3b82f6;
       --radius: 12px;
     }
 
@@ -41,7 +43,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .brand h1 { font-size: 1.25rem; letter-spacing: 0.3px; color: var(--gold); }
@@ -49,20 +51,27 @@
 
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    button {
+    button, select, input[type="search"] {
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      cursor: pointer;
       transition: 0.15s ease;
     }
 
+    button, select { cursor: pointer; }
     button:hover { border-color: var(--gold); color: var(--gold); }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    input[type="search"] {
+      font-weight: 400;
+      min-width: 210px;
+      outline: none;
+    }
+    input[type="search"]:focus { border-color: var(--gold); }
 
     .btn-primary {
       background: var(--gold);
@@ -71,30 +80,71 @@
     }
     .btn-primary:hover { background: #ffcb63; color: #0b0d12; }
 
+    .btn-done {
+      background: var(--green-dim);
+      border-color: var(--green);
+      color: var(--green);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+    .btn-done:hover { background: var(--green); color: #0b0d12; border-color: var(--green); }
+
+    .btn-restore {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
     .action-row {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr auto auto;
       gap: 8px;
     }
 
     .btn-vids {
       background: #1d2b44;
-      border-color: #3b82f6;
+      border-color: var(--blue);
       color: #93c5fd;
-      padding: 10px 14px;
-      font-size: 0.88rem;
+      padding: 9px 12px;
+      font-size: 0.85rem;
     }
     .btn-vids:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
 
-    .btn-local {
-      padding: 10px 12px;
-      font-size: 0.82rem;
-    }
+    .btn-local { padding: 9px 11px; font-size: 0.8rem; }
 
-    .btn-copy { padding: 5px 10px; font-size: 0.78rem; background: #101520; }
+    .btn-copy { padding: 5px 9px; font-size: 0.76rem; background: #101520; white-space: nowrap; }
     .btn-copy.copied { border-color: var(--green); color: var(--green); }
 
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .btn-flow {
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      background: #162235;
+      border-color: var(--blue);
+      color: #93c5fd;
+      white-space: nowrap;
+    }
+    .btn-flow:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
+
+    .btn-toggle-details {
+      width: 100%;
+      background: #0e121b;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 8px;
+    }
+
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .filter-btn.active { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
 
     #status-bar {
@@ -105,7 +155,11 @@
       font-size: 0.88rem;
       border: 1px solid var(--border);
       background: var(--card);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
+    #status-bar.show { display: flex; }
     #status-bar.ok { border-color: var(--green); color: var(--green); }
     #status-bar.err { border-color: var(--red); color: var(--red); }
 
@@ -113,22 +167,32 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 16px;
+      align-items: start;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
+    }
+    .card.is-done { opacity: 0.72; border-color: #1f3328; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card-top-right { display: flex; gap: 6px; align-items: center; }
 
     .badge {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
@@ -138,14 +202,22 @@
       letter-spacing: 0.4px;
     }
 
-    .date-tag { font-size: 0.78rem; color: var(--muted); }
+    .status-select {
+      padding: 5px 8px;
+      font-size: 0.76rem;
+      border-radius: 6px;
+    }
+    .status-select.st-Pendiente { border-color: var(--gold); color: var(--gold); }
+    .status-select.st-Grabado { border-color: var(--blue); color: #93c5fd; }
+    .status-select.st-Publicado { border-color: var(--green); color: var(--green); }
+    .status-select.st-Descartado { border-color: var(--red); color: #fca5a5; }
 
     .source-box {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px 12px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
 
     .source-box a {
@@ -153,11 +225,11 @@
       text-decoration: none;
       font-weight: 600;
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .source-box a:hover { text-decoration: underline; }
 
-    .metrics { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.78rem; color: var(--muted); }
+    .metrics { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.76rem; color: var(--muted); }
     .metrics strong { color: var(--text); }
 
     .hook-box { border-left: 3px solid var(--gold); padding-left: 12px; }
@@ -166,21 +238,35 @@
       background: #000;
       color: var(--gold);
       font-weight: 800;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       padding: 3px 8px;
       border-radius: 4px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       letter-spacing: 0.5px;
     }
-    .hook-text { font-size: 1rem; font-weight: 700; }
-    .why-viral { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .hook-text { font-size: 0.98rem; font-weight: 700; }
+    .why-viral { font-size: 0.81rem; color: var(--muted); margin-top: 4px; }
+
+    .quick-copy-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .details-panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .details-panel.open { display: flex; }
 
     .section { border-top: 1px solid var(--border); padding-top: 12px; }
-    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
-    .section-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 700; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; flex-wrap: wrap; }
+    .section-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .section-title { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 700; }
 
     .voiceover-text {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       background: #0e121b;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -194,25 +280,25 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 10px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
     }
     .block-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px; }
-    .block-time { font-family: monospace; font-size: 0.76rem; color: var(--gold); font-weight: 700; }
-    .block-screen { font-size: 0.73rem; font-weight: 800; background: #222a3d; padding: 2px 7px; border-radius: 4px; color: #fff; }
+    .block-time { font-family: monospace; font-size: 0.75rem; color: var(--gold); font-weight: 700; }
+    .block-screen { font-size: 0.72rem; font-weight: 800; background: #222a3d; padding: 2px 7px; border-radius: 4px; color: #fff; }
 
     .prompt-item {
       background: #0e121b;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 10px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: #cbd5e1;
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
+      flex-direction: column;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
+    .prompt-btns { display: flex; gap: 6px; justify-content: flex-end; }
 
     .formula {
       font-size: 0.8rem;
@@ -224,7 +310,7 @@
       text-align: center;
     }
 
-    .meta-box { font-size: 0.82rem; color: var(--muted); }
+    .meta-box { font-size: 0.81rem; color: var(--muted); }
     .meta-box strong { color: var(--text); }
     .hashtags { color: #7cb3ff; margin-top: 4px; word-break: break-word; }
 
@@ -237,11 +323,11 @@
       border-radius: var(--radius);
     }
 
-    /* MODAL ESTUDIO LOCAL 9:16 */
+    /* MODALES (ESTUDIO LOCAL + TELEPROMPTER) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.88);
       display: none;
       align-items: center;
       justify-content: center;
@@ -265,9 +351,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
+      gap: 10px;
     }
     .modal-head h2 { font-size: 1.05rem; color: var(--gold); }
 
@@ -277,18 +364,11 @@
       gap: 20px;
       align-items: start;
     }
-
     @media (max-width: 680px) {
       .studio-layout { grid-template-columns: 1fr; }
     }
 
-    .preview-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .preview-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
     #render-canvas {
       width: 270px;
       height: 480px;
@@ -299,19 +379,15 @@
     }
 
     .studio-controls { display: flex; flex-direction: column; gap: 14px; }
-
     .field {
       background: #0e121b;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 12px;
     }
-
     .field label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
     .field small { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
-
-    .field input[type="file"],
-    .field input[type="number"] {
+    .field input[type="file"], .field input[type="number"] {
       width: 100%;
       color: var(--text);
       font-size: 0.82rem;
@@ -329,10 +405,33 @@
       overflow: hidden;
       border: 1px solid var(--border);
     }
-
     .progress-bar-fill { width: 0%; height: 100%; background: var(--gold); transition: width 0.1s linear; }
     #render-status { font-size: 0.84rem; color: var(--muted); }
     .studio-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* TELEPROMPTER */
+    .tp-box {
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      height: 55vh;
+      overflow-y: auto;
+      padding: 40px 24px 180px;
+      font-size: 1.75rem;
+      line-height: 1.6;
+      font-weight: 700;
+      color: #ffffff;
+      text-align: center;
+    }
+    .tp-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+    .tp-controls label { font-size: 0.82rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
   </style>
 </head>
 <body>
@@ -348,16 +447,48 @@
       </div>
     </header>
 
-    <div id="status-bar"></div>
+    <div id="status-bar">
+      <span id="status-text"></span>
+      <button id="btn-undo" style="display:none; padding: 4px 10px; font-size: 0.78rem;">Deshacer</button>
+    </div>
 
-    <div class="filters" id="filters">
-      <button class="filter-btn active" data-niche="ALL">Todos</button>
-      <button class="filter-btn" data-niche="Producción Musical">Producción Musical</button>
-      <button class="filter-btn" data-niche="Audiovisual y Diseño">Audiovisual y Diseño</button>
-      <button class="filter-btn" data-niche="Inteligencia Artificial">Inteligencia Artificial</button>
+    <div class="filters-bar">
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-niche="ALL">Todos</button>
+        <button class="filter-btn" data-niche="Producción Musical">Producción Musical</button>
+        <button class="filter-btn" data-niche="Audiovisual y Diseño">Audiovisual y Diseño</button>
+        <button class="filter-btn" data-niche="Inteligencia Artificial">Inteligencia Artificial</button>
+      </div>
+      <div class="filters">
+        <input type="search" id="search-input" placeholder="Buscar por tema o gancho..." />
+        <button id="btn-show-done" class="filter-btn">Ver listos (0)</button>
+      </div>
     </div>
 
     <main id="cards" class="grid"></main>
+  </div>
+
+  <!-- MODAL TELEPROMPTER -->
+  <div class="modal-backdrop" id="tp-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="tp-title">Teleprompter 9:16</h2>
+        <button id="btn-close-tp">Cerrar ✕</button>
+      </div>
+      <div class="tp-box" id="tp-text"></div>
+      <div class="tp-controls">
+        <div style="display:flex; gap:8px;">
+          <button id="btn-tp-play" class="btn-primary">▶ Iniciar scroll</button>
+          <button id="btn-tp-reset">↺ Reiniciar</button>
+        </div>
+        <label>Velocidad:
+          <input type="range" id="tp-speed" min="1" max="10" value="3" />
+        </label>
+        <label>Tamaño:
+          <input type="range" id="tp-size" min="20" max="44" value="28" />
+        </label>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL DE RENDERIZADO LOCAL 9:16 -->
@@ -409,17 +540,38 @@
   <script>
     const API_BASE = "https://radar-viral-worker.mistergilproduction.workers.dev";
     const GOOGLE_VIDS_URL = "https://docs.google.com/videos/d/1fqpSRRbVn6Sex8GVJzHsc8RKhtd_T8A0VGAOvf12JQU/edit?scene=id.p#scene=id.p";
+    const GOOGLE_FLOW_URL = "https://labs.google/fx/tools/flow";
+    const STATUS_OPTIONS = ["Pendiente", "Grabado", "Publicado", "Descartado"];
 
     let allItems = [];
     let activeNiche = "ALL";
+    let showDoneOnly = false;
+    let searchQuery = "";
+    let lastUndoAction = null;
+    let undoTimer = null;
 
     const cardsEl = document.getElementById("cards");
     const subtitleEl = document.getElementById("subtitle");
     const statusEl = document.getElementById("status-bar");
+    const statusTextEl = document.getElementById("status-text");
+    const btnUndo = document.getElementById("btn-undo");
     const btnRefresh = document.getElementById("btn-refresh");
     const btnRun = document.getElementById("btn-run");
+    const btnShowDone = document.getElementById("btn-show-done");
+    const searchInput = document.getElementById("search-input");
 
-    // Estado del Estudio Local 9:16
+    // Teleprompter
+    const tpModal = document.getElementById("tp-modal");
+    const tpTitle = document.getElementById("tp-title");
+    const tpText = document.getElementById("tp-text");
+    const btnTpPlay = document.getElementById("btn-tp-play");
+    const btnTpReset = document.getElementById("btn-tp-reset");
+    const btnCloseTp = document.getElementById("btn-close-tp");
+    const tpSpeed = document.getElementById("tp-speed");
+    const tpSize = document.getElementById("tp-size");
+    let tpInterval = null;
+
+    // Estudio Local
     const studioModal = document.getElementById("studio-modal");
     const studioTitle = document.getElementById("studio-title");
     const canvas = document.getElementById("render-canvas");
@@ -448,13 +600,50 @@
         .replace(/"/g, "&quot;");
     }
 
-    function showStatus(msg, type = "ok") {
-      statusEl.textContent = msg;
-      statusEl.className = type;
-      statusEl.style.display = "block";
+    function isDoneStatus(st) {
+      return st === "Publicado" || st === "Descartado";
     }
 
-    function hideStatus() { statusEl.style.display = "none"; }
+    function showStatus(msg, type = "ok", undoFn = null) {
+      statusTextEl.textContent = msg;
+      statusEl.className = `show ${type}`;
+      clearTimeout(undoTimer);
+      if (undoFn) {
+        lastUndoAction = undoFn;
+        btnUndo.style.display = "inline-block";
+        undoTimer = setTimeout(() => {
+          btnUndo.style.display = "none";
+          lastUndoAction = null;
+        }, 6500);
+      } else {
+        btnUndo.style.display = "none";
+        lastUndoAction = null;
+      }
+    }
+
+    function hideStatus() {
+      statusEl.className = "";
+      btnUndo.style.display = "none";
+    }
+
+    btnUndo.addEventListener("click", () => {
+      if (lastUndoAction) {
+        const fn = lastUndoAction;
+        lastUndoAction = null;
+        btnUndo.style.display = "none";
+        fn();
+      }
+    });
+
+    function getAdminSecret() {
+      let secret = localStorage.getItem("radar_admin_secret") || "";
+      if (!secret) {
+        secret = prompt("Ingresa tu ADMIN_SECRET:");
+        if (!secret) return "";
+        localStorage.setItem("radar_admin_secret", secret.trim());
+      }
+      return secret.trim();
+    }
 
     async function copyText(text, btn) {
       try {
@@ -471,6 +660,94 @@
       }
     }
 
+    // =========================================================================
+    // TELEPROMPTER
+    // =========================================================================
+    function openTeleprompter(item) {
+      stopTpScroll();
+      tpTitle.textContent = `Teleprompter — ${item.niche}`;
+      tpText.textContent = item.script?.voiceover_script || "Sin locución disponible.";
+      tpText.style.fontSize = `${tpSize.value}px`;
+      tpText.scrollTop = 0;
+      tpModal.classList.add("open");
+    }
+
+    function stopTpScroll() {
+      if (tpInterval) clearInterval(tpInterval);
+      tpInterval = null;
+      btnTpPlay.textContent = "▶ Iniciar scroll";
+    }
+
+    btnTpPlay.addEventListener("click", () => {
+      if (tpInterval) {
+        stopTpScroll();
+        return;
+      }
+      btnTpPlay.textContent = "⏸ Pausar";
+      tpInterval = setInterval(() => {
+        tpText.scrollTop += Number(tpSpeed.value) * 0.6;
+        if (tpText.scrollTop + tpText.clientHeight >= tpText.scrollHeight - 2) {
+          stopTpScroll();
+        }
+      }, 30);
+    });
+
+    btnTpReset.addEventListener("click", () => {
+      stopTpScroll();
+      tpText.scrollTop = 0;
+    });
+
+    tpSize.addEventListener("input", () => {
+      tpText.style.fontSize = `${tpSize.value}px`;
+    });
+
+    btnCloseTp.addEventListener("click", () => {
+      stopTpScroll();
+      tpModal.classList.remove("open");
+    });
+
+    // =========================================================================
+    // .SRT PARA CAPCUT
+    // =========================================================================
+    function parseTimeToSec(str, fallbackSec) {
+      const m = String(str || "").trim().match(/^(\d+):(\d{2})$/);
+      if (!m) return fallbackSec;
+      return Number(m[1]) * 60 + Number(m[2]);
+    }
+
+    function formatSrtTime(totalSec) {
+      const hrs = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const secs = String(Math.floor(totalSec % 60)).padStart(2, "0");
+      return `${hrs}:${mins}:${secs},000`;
+    }
+
+    function downloadSRT(item) {
+      const blocks = Array.isArray(item.script?.script_blocks) ? item.script.script_blocks : [];
+      if (!blocks.length) {
+        showStatus("Este guion no tiene bloques de tiempo para .SRT.", "err");
+        return;
+      }
+      const lines = blocks.map((b, i) => {
+        const parts = String(b.time || "").split("-");
+        const startSec = parseTimeToSec(parts[0], i * 7);
+        const endSec = parseTimeToSec(parts[1], startSec + 7);
+        const text = (b.on_screen_text || b.voiceover || "").trim();
+        return `${i + 1}\n${formatSrtTime(startSec)} --> ${formatSrtTime(endSec)}\n${text}\n`;
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `subtitulos-${item.run_date}-${item.id}.srt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showStatus("Archivo .SRT descargado. Impórtalo directo en CapCut.", "ok");
+    }
+
+    // =========================================================================
+    // PUENTES GOOGLE VIDS Y GOOGLE FLOW
+    // =========================================================================
     function buildVidsBrief(item) {
       const s = item.script || {};
       const blocks = Array.isArray(s.script_blocks) ? s.script_blocks : [];
@@ -496,25 +773,102 @@
 
     function openInGoogleVids(item, btn) {
       const brief = buildVidsBrief(item);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(brief).catch(() => {});
-      }
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(brief).catch(() => {});
       const prev = btn.textContent;
-      btn.textContent = "Guion copiado ✓ Pega en Vids (Ctrl+V)";
-      showStatus("Brief del video copiado al portapapeles. Pega con Ctrl+V dentro de Google Vids.", "ok");
-      setTimeout(() => { btn.textContent = prev; }, 3000);
+      btn.textContent = "Copiado ✓ Pega en Vids";
+      showStatus("Brief copiado. Pega con Ctrl+V dentro de Google Vids.", "ok");
+      setTimeout(() => { btn.textContent = prev; }, 2600);
       window.open(GOOGLE_VIDS_URL, "_blank", "noopener");
+    }
+
+    function openInGoogleFlow(promptText, btn) {
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(promptText).catch(() => {});
+      const prev = btn.textContent;
+      btn.textContent = "Copiado ✓";
+      showStatus("Prompt visual copiado. Pega con Ctrl+V en Google Flow.", "ok");
+      setTimeout(() => { btn.textContent = prev; }, 2000);
+      window.open(GOOGLE_FLOW_URL, "_blank", "noopener");
+    }
+
+    // =========================================================================
+    // ACTUALIZAR ESTADO EN D1 (CON DESHACER)
+    // =========================================================================
+    async function updateStatus(item, newStatus, triggerEl = null) {
+      const secret = getAdminSecret();
+      if (!secret) {
+        renderCards();
+        return;
+      }
+
+      const prevStatus = item.status || "Pendiente";
+      if (triggerEl) triggerEl.disabled = true;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/status`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${secret}`,
+          },
+          body: JSON.stringify({ id: item.id, status: newStatus }),
+        });
+        const data = await res.json();
+
+        if (res.status === 401) {
+          localStorage.removeItem("radar_admin_secret");
+          throw new Error("ADMIN_SECRET incorrecto.");
+        }
+        if (!data.ok) throw new Error(data.error || "No se pudo guardar el estado");
+
+        item.status = newStatus;
+        updateCounters();
+        renderCards();
+
+        const msg = newStatus === "Publicado"
+          ? `Guion marcado como LISTO y ocultado de tu vista.`
+          : `Estado actualizado a "${newStatus}".`;
+
+        showStatus(msg, "ok", () => updateStatus(item, prevStatus));
+      } catch (err) {
+        showStatus(`Error guardando estado: ${err.message}`, "err");
+        renderCards();
+      } finally {
+        if (triggerEl) triggerEl.disabled = false;
+      }
+    }
+
+    function updateCounters() {
+      const doneCount = allItems.filter((i) => isDoneStatus(i.status)).length;
+      const pendingCount = allItems.length - doneCount;
+      subtitleEl.textContent = `${pendingCount} pendientes · ${doneCount} listos/archivados`;
+      btnShowDone.textContent = showDoneOnly
+        ? `← Volver a pendientes (${pendingCount})`
+        : `Ver listos (${doneCount})`;
     }
 
     function formatNumber(n) { return Number(n || 0).toLocaleString("es-VE"); }
 
     function renderCards() {
-      const list = activeNiche === "ALL"
-        ? allItems
-        : allItems.filter((item) => item.niche === activeNiche);
+      let list = allItems.filter((item) =>
+        showDoneOnly ? isDoneStatus(item.status) : !isDoneStatus(item.status)
+      );
+
+      if (activeNiche !== "ALL") {
+        list = list.filter((item) => item.niche === activeNiche);
+      }
+
+      if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        list = list.filter((item) => {
+          const text = `${item.video_title} ${item.script?.hook || ""} ${item.script?.metadata?.title || ""}`.toLowerCase();
+          return text.includes(q);
+        });
+      }
 
       if (!list.length) {
-        cardsEl.innerHTML = `<div class="empty">No hay guiones para este filtro todavía.</div>`;
+        cardsEl.innerHTML = showDoneOnly
+          ? `<div class="empty">No hay guiones marcados como listos en este filtro.</div>`
+          : `<div class="empty">¡Todo limpio! No tienes guiones pendientes aquí.</div>`;
         return;
       }
 
@@ -526,9 +880,11 @@
         const prompts = Array.isArray(s.visual_prompts) ? s.visual_prompts : [];
         const meta = s.metadata || {};
         const tags = Array.isArray(meta.hashtags) ? meta.hashtags.join(" ") : "";
+        const st = item.status || "Pendiente";
+        const done = isDoneStatus(st);
 
         const card = document.createElement("article");
-        card.className = "card";
+        card.className = `card ${done ? "is-done" : ""}`;
 
         const blocksText = blocks
           .map((b) => `[${b.time}] (PANTALLA: ${b.on_screen_text})\n${b.voiceover}`)
@@ -538,24 +894,15 @@
 
         card.innerHTML = `
           <div class="card-top">
-            <span class="badge">${esc(item.niche)}</span>
-            <span class="date-tag">${esc(item.run_date)}</span>
-          </div>
-
-          <div class="action-row">
-            <button class="btn-vids" data-action="open-vids">🎬 Generar en Google Vids</button>
-            <button class="btn-local" data-action="open-studio" title="Renderizar video 9:16 en el navegador">Render local</button>
-          </div>
-
-          <div class="source-box">
-            <a href="${esc(item.video_url)}" target="_blank" rel="noopener">
-              ▶ ${esc(item.video_title)}
-            </a>
-            <div class="metrics">
-              <span>Canal: <strong>${esc(item.channel_title)}</strong></span>
-              <span>Vistas: <strong>${formatNumber(item.views)}</strong></span>
-              <span>Velocidad: <strong>${formatNumber(item.vph)}/h</strong></span>
-              <span>Anomalía: <strong>${esc(item.anomaly_score)}x</strong></span>
+            <span class="badge">${esc(item.niche)} · ${esc(item.run_date)}</span>
+            <div class="card-top-right">
+              ${done
+                ? `<button class="btn-restore" data-action="mark-pending">↺ Restaurar</button>`
+                : `<button class="btn-done" data-action="mark-done">✓ Listo</button>`
+              }
+              <select class="status-select st-${esc(st)}" data-action="status-select" title="Cambiar estado">
+                ${STATUS_OPTIONS.map((opt) => `<option value="${opt}" ${opt === st ? "selected" : ""}>${opt}</option>`).join("")}
+              </select>
             </div>
           </div>
 
@@ -565,68 +912,121 @@
             <div class="why-viral">${esc(s.why_viral || "")}</div>
           </div>
 
-          <div class="section">
-            <div class="section-head">
-              <span class="section-title">Locución limpia (voz / teleprompter)</span>
-              <button class="btn-copy" data-action="copy-voice">Copiar locución</button>
-            </div>
-            <div class="voiceover-text">${esc(s.voiceover_script || "")}</div>
+          <div class="action-row">
+            <button class="btn-vids" data-action="open-vids">🎬 Google Vids</button>
+            <button class="btn-local" data-action="open-tp" title="Leer guion en pantalla completa">🎙 Teleprompter</button>
+            <button class="btn-local" data-action="open-studio" title="Renderizar video 9:16 local">Render</button>
           </div>
 
-          <div class="section">
-            <div class="section-head">
-              <span class="section-title">Escaleta 9:16 (tiempo + texto en pantalla)</span>
-              <button class="btn-copy" data-action="copy-blocks">Copiar escaleta</button>
+          <div class="quick-copy-row">
+            <button class="btn-copy" data-action="copy-voice">Copiar locución</button>
+            <button class="btn-copy" data-action="download-srt">📄 .SRT CapCut</button>
+            <button class="btn-copy" data-action="copy-meta">Copiar copy</button>
+          </div>
+
+          <button class="btn-toggle-details" data-action="toggle-details">Ver escaleta, prompts y fuente ▾</button>
+
+          <div class="details-panel" data-panel="details">
+            <div class="source-box">
+              <a href="${esc(item.video_url)}" target="_blank" rel="noopener">
+                ▶ ${esc(item.video_title)}
+              </a>
+              <div class="metrics">
+                <span>Canal: <strong>${esc(item.channel_title)}</strong></span>
+                <span>Vistas: <strong>${formatNumber(item.views)}</strong></span>
+                <span>Velocidad: <strong>${formatNumber(item.vph)}/h</strong></span>
+                <span>Anomalía: <strong>${esc(item.anomaly_score)}x</strong></span>
+              </div>
             </div>
-            <div class="blocks">
-              ${blocks.map((b) => `
-                <div class="block-item">
-                  <div class="block-meta">
-                    <span class="block-time">${esc(b.time)}</span>
-                    <span class="block-screen">${esc(b.on_screen_text)}</span>
+
+            <div class="section">
+              <div class="section-head">
+                <span class="section-title">Locución limpia</span>
+                <button class="btn-copy" data-action="copy-voice-2">Copiar</button>
+              </div>
+              <div class="voiceover-text">${esc(s.voiceover_script || "")}</div>
+            </div>
+
+            <div class="section">
+              <div class="section-head">
+                <span class="section-title">Escaleta 9:16</span>
+                <button class="btn-copy" data-action="copy-blocks">Copiar texto</button>
+              </div>
+              <div class="blocks">
+                ${blocks.map((b) => `
+                  <div class="block-item">
+                    <div class="block-meta">
+                      <span class="block-time">${esc(b.time)}</span>
+                      <span class="block-screen">${esc(b.on_screen_text)}</span>
+                    </div>
+                    <div>${esc(b.voiceover)}</div>
                   </div>
-                  <div>${esc(b.voiceover)}</div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-head">
+                <span class="section-title">Prompts Visuales 9:16 (EN)</span>
+                <button class="btn-copy" data-action="copy-all-prompts">Copiar los 3</button>
+              </div>
+              ${prompts.map((p, idx) => `
+                <div class="prompt-item">
+                  <span><strong>E${idx + 1}:</strong> ${esc(p)}</span>
+                  <div class="prompt-btns">
+                    <button class="btn-copy" data-prompt-idx="${idx}">Copiar</button>
+                    <button class="btn-flow" data-flow-idx="${idx}">Abrir en Flow ↗</button>
+                  </div>
                 </div>
               `).join("")}
             </div>
-          </div>
 
-          <div class="section">
-            <div class="section-head">
-              <span class="section-title">Prompts Visuales 9:16 (EN)</span>
-              <button class="btn-copy" data-action="copy-all-prompts">Copiar los 3</button>
-            </div>
-            ${prompts.map((p, idx) => `
-              <div class="prompt-item">
-                <span><strong>E${idx + 1}:</strong> ${esc(p)}</span>
-                <button class="btn-copy" data-prompt-idx="${idx}">Copiar</button>
+            ${s.formula_text ? `<div class="formula">${esc(s.formula_text)}</div>` : ""}
+
+            <div class="section">
+              <div class="section-head">
+                <span class="section-title">Publicación</span>
+                <button class="btn-copy" data-action="copy-meta-2">Copiar copy</button>
               </div>
-            `).join("")}
-          </div>
-
-          ${s.formula_text ? `<div class="formula">${esc(s.formula_text)}</div>` : ""}
-
-          <div class="section">
-            <div class="section-head">
-              <span class="section-title">Publicación (Título + Copy + Hashtags)</span>
-              <button class="btn-copy" data-action="copy-meta">Copiar copy</button>
-            </div>
-            <div class="meta-box">
-              <div><strong>${esc(meta.title || "")}</strong></div>
-              <div>${esc(meta.description || "")}</div>
-              <div class="hashtags">${esc(tags)}</div>
+              <div class="meta-box">
+                <div><strong>${esc(meta.title || "")}</strong></div>
+                <div>${esc(meta.description || "")}</div>
+                <div class="hashtags">${esc(tags)}</div>
+              </div>
             </div>
           </div>
         `;
 
+        const markDoneBtn = card.querySelector('[data-action="mark-done"]');
+        if (markDoneBtn) {
+          markDoneBtn.addEventListener("click", (e) => updateStatus(item, "Publicado", e.target));
+        }
+
+        const restoreBtn = card.querySelector('[data-action="mark-pending"]');
+        if (restoreBtn) {
+          restoreBtn.addEventListener("click", (e) => updateStatus(item, "Pendiente", e.target));
+        }
+
+        card.querySelector('[data-action="status-select"]')
+          .addEventListener("change", (e) => updateStatus(item, e.target.value, e.target));
+
         card.querySelector('[data-action="open-vids"]')
           .addEventListener("click", (e) => openInGoogleVids(item, e.target));
+
+        card.querySelector('[data-action="open-tp"]')
+          .addEventListener("click", () => openTeleprompter(item));
 
         card.querySelector('[data-action="open-studio"]')
           .addEventListener("click", () => openStudio(item));
 
         card.querySelector('[data-action="copy-voice"]')
           .addEventListener("click", (e) => copyText(s.voiceover_script || "", e.target));
+
+        card.querySelector('[data-action="copy-voice-2"]')
+          .addEventListener("click", (e) => copyText(s.voiceover_script || "", e.target));
+
+        card.querySelector('[data-action="download-srt"]')
+          .addEventListener("click", () => downloadSRT(item));
 
         card.querySelector('[data-action="copy-blocks"]')
           .addEventListener("click", (e) => copyText(blocksText, e.target));
@@ -637,10 +1037,27 @@
         card.querySelector('[data-action="copy-meta"]')
           .addEventListener("click", (e) => copyText(fullMetaText, e.target));
 
+        card.querySelector('[data-action="copy-meta-2"]')
+          .addEventListener("click", (e) => copyText(fullMetaText, e.target));
+
+        card.querySelector('[data-action="toggle-details"]')
+          .addEventListener("click", (e) => {
+            const panel = card.querySelector('[data-panel="details"]');
+            const opened = panel.classList.toggle("open");
+            e.target.textContent = opened ? "Ocultar detalles ▴" : "Ver escaleta, prompts y fuente ▾";
+          });
+
         card.querySelectorAll("[data-prompt-idx]").forEach((btn) => {
           btn.addEventListener("click", (e) => {
             const idx = Number(e.target.dataset.promptIdx);
             copyText(prompts[idx] || "", e.target);
+          });
+        });
+
+        card.querySelectorAll("[data-flow-idx]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const idx = Number(e.target.dataset.flowIdx);
+            openInGoogleFlow(prompts[idx] || "", e.target);
           });
         });
 
@@ -649,7 +1066,7 @@
     }
 
     // =========================================================================
-    // ESTUDIO LOCAL 9:16 EN NAVEGADOR
+    // ESTUDIO LOCAL 9:16
     // =========================================================================
     function openStudio(item) {
       currentItem = item;
@@ -666,9 +1083,7 @@
     function stopRendering() {
       isRendering = false;
       if (activeRaf) cancelAnimationFrame(activeRaf);
-      if (activeRecorder && activeRecorder.state !== "inactive") {
-        activeRecorder.stop();
-      }
+      if (activeRecorder && activeRecorder.state !== "inactive") activeRecorder.stop();
       if (activeAudioCtx) {
         activeAudioCtx.close().catch(() => {});
         activeAudioCtx = null;
@@ -717,21 +1132,15 @@
     }
 
     function drawCoverImage(img, scale) {
-      const cw = canvas.width;
-      const ch = canvas.height;
-      const iw = img.width || cw;
-      const ih = img.height || ch;
+      const cw = canvas.width, ch = canvas.height;
+      const iw = img.width || cw, ih = img.height || ch;
       const baseRatio = Math.max(cw / iw, ch / ih);
-      const w = iw * baseRatio * scale;
-      const h = ih * baseRatio * scale;
-      const x = (cw - w) / 2;
-      const y = (ch - h) / 2;
-      ctx.drawImage(img, x, y, w, h);
+      const w = iw * baseRatio * scale, h = ih * baseRatio * scale;
+      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
     }
 
     function drawFrame(elapsedSec, totalSec) {
-      const W = canvas.width;
-      const H = canvas.height;
+      const W = canvas.width, H = canvas.height;
       const progress = Math.min(1, elapsedSec / Math.max(1, totalSec));
       const s = currentItem?.script || {};
       const blocks = Array.isArray(s.script_blocks) && s.script_blocks.length
@@ -745,7 +1154,6 @@
         const imgIdx = Math.min(loadedImages.length - 1, Math.floor(progress * loadedImages.length));
         const localProgress = (progress * loadedImages.length) % 1;
         drawCoverImage(loadedImages[imgIdx], 1 + localProgress * 0.1);
-
         const grad = ctx.createLinearGradient(0, 0, 0, H);
         grad.addColorStop(0, "rgba(0,0,0,0.62)");
         grad.addColorStop(0.5, "rgba(0,0,0,0.48)");
@@ -770,8 +1178,7 @@
       const badgeText = (currentItem?.niche || "RADAR VIRAL").toUpperCase();
       ctx.font = "800 34px system-ui, sans-serif";
       const bw = ctx.measureText(badgeText).width + 64;
-      const bx = (W - bw) / 2;
-      const by = 230;
+      const bx = (W - bw) / 2, by = 230;
       ctx.beginPath();
       ctx.roundRect(bx, by, bw, 68, 34);
       ctx.fill();
@@ -816,9 +1223,7 @@
         ctx.font = "800 36px system-ui, sans-serif";
         ctx.fillStyle = "#f5b942";
         const fLines = wrapText(ctx, s.formula_text, W - 180);
-        fLines.forEach((line, i) => {
-          ctx.fillText(line, W / 2, H * 0.82 + i * 48);
-        });
+        fLines.forEach((line, i) => ctx.fillText(line, W / 2, H * 0.82 + i * 48));
       }
       ctx.restore();
 
@@ -912,14 +1317,11 @@
           if (!isRendering) return;
           const elapsed = (now - startTime) / 1000;
           drawFrame(elapsed, totalDuration);
-
           const pct = Math.min(100, Math.round((elapsed / totalDuration) * 100));
           progressEl.style.width = `${pct}%`;
 
           if (elapsed >= totalDuration) {
-            if (activeRecorder && activeRecorder.state !== "inactive") {
-              activeRecorder.stop();
-            }
+            if (activeRecorder && activeRecorder.state !== "inactive") activeRecorder.stop();
             return;
           }
           activeRaf = requestAnimationFrame(tick);
@@ -933,17 +1335,17 @@
     });
 
     // =========================================================================
-    // CARGA DE DATOS DESDE EL WORKER
+    // CARGA DE DATOS
     // =========================================================================
     async function loadRadar() {
       btnRefresh.disabled = true;
       try {
-        const res = await fetch(`${API_BASE}/api/radar?limit=12`);
+        const res = await fetch(`${API_BASE}/api/radar?limit=24`);
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || "Error al consultar el radar");
 
         allItems = data.items || [];
-        subtitleEl.textContent = `Última fecha: ${data.date} · ${data.count} guiones cargados`;
+        updateCounters();
         renderCards();
       } catch (err) {
         showStatus(`Error cargando datos: ${err.message}`, "err");
@@ -953,12 +1355,8 @@
     }
 
     async function triggerRun() {
-      let secret = localStorage.getItem("radar_admin_secret") || "";
-      if (!secret) {
-        secret = prompt("Ingresa tu ADMIN_SECRET para ejecutar el radar:");
-        if (!secret) return;
-        localStorage.setItem("radar_admin_secret", secret.trim());
-      }
+      const secret = getAdminSecret();
+      if (!secret) return;
 
       btnRun.disabled = true;
       btnRun.textContent = "Escaneando YouTube + Gemini...";
@@ -967,7 +1365,7 @@
       try {
         const res = await fetch(`${API_BASE}/api/run`, {
           method: "POST",
-          headers: { Authorization: `Bearer ${secret.trim()}` },
+          headers: { Authorization: `Bearer ${secret}` },
         });
         const data = await res.json();
 
@@ -990,9 +1388,21 @@
 
     document.getElementById("filters").addEventListener("click", (e) => {
       if (!e.target.classList.contains("filter-btn")) return;
-      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#filters .filter-btn").forEach((b) => b.classList.remove("active"));
       e.target.classList.add("active");
       activeNiche = e.target.dataset.niche;
+      renderCards();
+    });
+
+    btnShowDone.addEventListener("click", () => {
+      showDoneOnly = !showDoneOnly;
+      btnShowDone.classList.toggle("active", showDoneOnly);
+      updateCounters();
+      renderCards();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
       renderCards();
     });
 
